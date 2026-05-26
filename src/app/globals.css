@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Nunito+Sans:ital,wght@0,200;0,400;0,600;0,700;0,800;1,400&display=swap");
+
+@import 'tailwindcss';
+
+body {
+  min-height: max(884px, 100dvh);
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+}
+
+/* Background Patterns */
+.kolam-pattern {
+  background-image: radial-gradient(var(--tw-colors-outline-variant) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.15;
+}
+
+.kolam-pattern-alt {
+  mask-image: radial-gradient(circle at 2px 2px, black 1px, transparent 0);
+  mask-size: 12px 12px;
+  opacity: 0.05;
+}
+
+/* Shapes & Shadows */
+.squircle-asymmetric {
+  border-radius: 40px 12px 40px 12px;
+}
+
+.organic-blob {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+
+.raw-card-edge {
+  clip-path: polygon(0% 0%, 100% 1.5%, 100% 100%, 0% 98.5%);
+}
+
+.raw-shadow {
+  box-shadow:
+    0 10px 25px -5px rgba(164, 59, 49, 0.1),
+    0 8px 10px -6px rgba(164, 59, 49, 0.1);
+}
+
+/* Specific UI Elements */
+.marigold-wreath {
+  position: relative;
+  padding: 4px;
+  background: linear-gradient(45deg, #f5bf22, #745800);
+  border-radius: 50%;
+}
+
+.marigold-wreath::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px dashed #f5bf22;
+  border-radius: 50%;
+  animation: rotate-slow 20s linear infinite;
+}
+
+.hand-drawn-line {
+  height: 3px;
+  background: #a1382f;
+  mask-image: linear-gradient(to right, black 70%, transparent 100%);
+  border-radius: 50% 20% 40% 10%;
+}
+
+.mic-gradient {
+  background: radial-gradient(circle, #f5bf22 0%, #745800 100%);
+}
+
+/* Scrollbars */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #a1382f;
+  border-radius: 10px;
+}
+
+/* Animations */
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid #f5bf22;
+  animation: pulse-ring 2.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.ripple-delayed {
+  animation-delay: 1.25s;
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.ai-scanner {
+  animation: scan 3s infinite linear;
+  background: linear-gradient(to bottom, transparent, #a1382f, transparent);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.tag-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.tag-delay-1 {
+  animation-delay: 0.5s;
+}
+
+.tag-delay-2 {
+  animation-delay: 1.2s;
+}
+
+.tag-delay-3 {
+  animation-delay: 2s;
+}
