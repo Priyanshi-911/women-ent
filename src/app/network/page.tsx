@@ -124,6 +124,12 @@ export default function NetworkImpact() {
                   <div className="absolute w-9 h-9 rounded-full border-[1.5px] border-[#c0685c]/60"></div>
                   <div className="absolute w-4 h-4 rounded-full border-[1.5px] border-[#c0685c]/80"></div>
                   <div className="absolute w-1.5 h-1.5 rounded-full bg-[#c0685c]"></div>
+
+                  {/* Tooltip: Red background, Dark Text */}
+                  <div className="absolute top-1/2 left-1/2 -translate-x-[40%] -translate-y-[120%] bg-[#b24d42] px-5 py-3 rounded-xl shadow-lg min-w-[160px] cursor-pointer hover:scale-105 transition-transform z-30">
+                    <p className="text-[15px] font-bold text-[#2d2220]">Vishakhapatnam Cluster</p>
+                    <p className="text-[12px] text-[#2d2220]/80 font-medium">1,006 Artisans</p>
+                  </div>
                 </div>
               </div>
             </div>

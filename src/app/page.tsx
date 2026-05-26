@@ -1,117 +1,203 @@
-"use client";
+import React from 'react';
+import Link from 'next/link';
+import img from "../../public/ChatGPT Image May 26, 2026, 10_34_32 AM.png";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-
-export default function VoiceOnboarding() {
-  const [isListening, setIsListening] = useState(false);
-  const router = useRouter();
-
-  const handleMicClick = () => {
-    if (!isListening) {
-      setIsListening(true);
-    } else {
-      setIsListening(false);
-      setTimeout(() => {
-        router.push("/dashboard");
-      }, 1000);
-    }
-  };
+export default function WelcomeOverview() {
+  const navItems = [
+    { href: '/', icon: 'home', label: 'Home' },
+    { href: '/dashboard', icon: 'storefront', label: 'My Shop' },
+    { href: '/bazaar', icon: 'shopping_bag', label: 'Bazaar' },
+    { href: '/network', icon: 'hub', label: 'Network' },
+  ];
 
   return (
-    // 1. "fixed inset-0" completely locks the UI to the viewport. Zero overflow guaranteed.
-    // 2. "flex flex-col" with "justify-between" distributes elements safely.
-    <div className="fixed inset-0 flex flex-col justify-between bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#fffcf8] to-[#fcf1e3] font-sans">
+    <div className="min-h-screen bg-[#fcf9f5] flex flex-col font-sans text-[#3d3330]">
       
-      {/* Header Section */}
-      <header className="flex flex-col items-center pt-8 md:pt-12 px-6 flex-shrink-0 z-10">
-        {/* Adjusted to 15vh so it scales perfectly on short screens like laptops */}
-        <div className="w-[180px] md:w-[220px] h-[15vh] min-h-[120px] max-h-[180px] mb-4 flex justify-center transition-transform hover:scale-[1.02] duration-500">
-          <img
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD9jO9J7dR872iIxMv1--CCkrTAoUNZQrSGHBbiIJ-H2up_SUqOAtjaq2-kD9glFe5fmMIfQR9y-SbT9v26NmWe5ibhh2bO2W1RuI_LLtbDUykYFAViCSq5b26gyhB7sEITBlS098zMPxgFsRyew0stzGLxGwjEtltAQk-1ueodul3TeayuUYEG2fApw1x0Xltq6MlYDY9Ba3ZDW7M7wFk0jYTsHYXxGfwAZVHaoHTJtJgTdGLXQdQ7QH7pk9RJ53YgQLm-8p1Xrk"
-            alt="Saheli Crafts"
-            className="w-full h-full object-contain mix-blend-multiply drop-shadow-sm"
-          />
-        </div>
-        <div className="text-center">
-          <h1 className="text-3xl md:text-5xl font-bold text-[#9b3a32] tracking-tight">
-            Namaste, I am your Saheli.
-          </h1>
-          <p className="text-base md:text-lg text-[#5a4441] mt-2 opacity-90 font-medium">
-            Let's set up your shop. Just speak to me.
-          </p>
-        </div>
+      {/* -------------------- TOP NAVBAR -------------------- */}
+      <header className="sticky top-0 z-50 bg-white border-b border-[#f0e8e0] shadow-sm px-6 lg:px-12 py-4 flex items-center justify-between">
+        
+        {/* Brand / Logo */}
+        <Link href="/" className="flex items-center gap-3 cursor-pointer">
+          <div className="w-10 h-10 rounded-full overflow-hidden border border-[#e8dcd0] shrink-0">
+            <img 
+              src={img.src}
+              alt="Saheli Logo" 
+              className="w-full h-full object-cover" 
+            />
+          </div>
+          <span className="font-bold text-[#8c3329] text-xl tracking-wide">Saheli Crafts</span>
+        </Link>
+
+        {/* Desktop Navigation Links */}
+        <nav className="hidden md:flex items-center gap-8">
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className="flex items-center gap-2 text-[#7a6a65] hover:text-[#8c3329] font-medium transition-colors group"
+            >
+              <span className="material-symbols-outlined text-[20px] transition-transform group-hover:scale-110">
+                {item.icon}
+              </span>
+              <span>{item.label}</span>
+            </Link>
+          ))}
+        </nav>
       </header>
 
-      {/* Core: Voice Interaction */}
-      {/* flex-1 absorbs all remaining vertical space, centering the mic naturally */}
-      <main className="flex-1 flex items-center justify-center relative w-full z-10">
-        <div className="relative flex items-center justify-center">
-          
-          {/* Double Static Thin Gold Halo Rings */}
-          <div className="absolute w-[220px] h-[220px] md:w-[280px] md:h-[280px] rounded-full border border-[#f3d99e]/60 pointer-events-none"></div>
-          <div className="absolute w-[250px] h-[250px] md:w-[320px] md:h-[320px] rounded-full border border-[#f3d99e]/30 pointer-events-none"></div>
-          
-          {/* Mic Button */}
-          <button
-            onClick={handleMicClick}
-            className={`relative z-20 w-36 h-36 md:w-44 md:h-44 rounded-full bg-[radial-gradient(circle,#dfa824_0%,#9e7600_100%)] shadow-[0_15px_40px_rgba(158,118,0,0.4)] flex items-center justify-center transition-all duration-300 focus:outline-none ${
-              isListening ? "scale-[1.12] ring-8 ring-[#dfa824]/20 animate-pulse" : "hover:scale-105 hover:shadow-[0_20px_50px_rgba(158,118,0,0.5)]"
-            }`}
+      {/* Mobile Navigation (Scrollable horizontally on small screens) */}
+      <nav className="md:hidden flex items-center gap-6 overflow-x-auto px-6 py-3 bg-white border-b border-[#f0e8e0] hide-scrollbar">
+        {navItems.map((item) => (
+          <Link
+            key={item.label}
+            href={item.href}
+            className="flex items-center gap-1.5 text-[#7a6a65] hover:text-[#8c3329] font-medium transition-colors whitespace-nowrap text-sm"
           >
-            <span
-              className="material-symbols-outlined text-white text-6xl md:text-7xl drop-shadow-md"
-              style={{ fontVariationSettings: "'FILL' 1" }}
-            >
-              mic
+            <span className="material-symbols-outlined text-[18px]">
+              {item.icon}
             </span>
-          </button>
-        </div>
+            <span>{item.label}</span>
+          </Link>
+        ))}
+      </nav>
+
+
+      {/* -------------------- MAIN CONTENT AREA -------------------- */}
+      <main className="flex-1 flex flex-col items-center py-12 px-6 lg:px-12 w-full">
+        
+        {/* CARD 1: HERO SECTION */}
+        <section className="bg-white max-w-6xl w-full rounded-[2rem] shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-[#f0e8e0] p-10 md:p-16 mb-8 flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-4 overflow-hidden">
+          
+          {/* Left Content */}
+          <div className="flex-1 z-10">
+            <h1 className="text-3xl md:text-[2.75rem] leading-[1.15] font-bold text-[#8c3329] mb-6">
+              Everything you need,<br />
+              all in one place.
+            </h1>
+            
+            {/* Small Decorative Line */}
+            <div className="w-8 h-0.5 bg-[#8c3329] mb-6"></div>
+            
+            <p className="text-[#5e514d] text-[17px] max-w-md mb-12">
+              From registration to running your shop,<br />
+              I'll help you every step of the way.
+            </p>
+
+            {/* Icon Features */}
+            <div className="flex flex-wrap gap-8 md:gap-12">
+              {/* Feature 1 */}
+              <div className="flex flex-col items-center text-center">
+                <div className="w-14 h-14 bg-[#fbf5f0] rounded-full flex items-center justify-center mb-3 text-[#8c3329]">
+                  <span className="material-symbols-outlined text-[26px]">handyman</span>
+                </div>
+                <span className="text-[13px] font-semibold text-[#5e514d]">Easy Setup</span>
+              </div>
+              
+              {/* Feature 2 */}
+              <div className="flex flex-col items-center text-center">
+                <div className="w-14 h-14 bg-[#fbf5f0] rounded-full flex items-center justify-center mb-3 text-[#8c3329]">
+                  <span className="material-symbols-outlined text-[26px]">local_police</span>
+                </div>
+                <span className="text-[13px] font-semibold text-[#5e514d]">Secure & Safe</span>
+              </div>
+              
+              {/* Feature 3 */}
+              <div className="flex flex-col items-center text-center">
+                <div className="w-14 h-14 bg-[#fbf5f0] rounded-full flex items-center justify-center mb-3 text-[#8c3329]">
+                  <span className="material-symbols-outlined text-[26px]">storefront</span>
+                </div>
+                <span className="text-[13px] font-semibold text-[#5e514d]">Grow Your Business</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Content / Illustration */}
+          <div className="flex-1 flex justify-center lg:justify-end w-full relative">
+            <div className="w-full max-w-[600px] aspect-[5/4] relative lg:scale-110 origin-right transition-transform">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={img.src}
+                alt="Woman setting up business"
+                className="w-full h-full scale-150 object-contain"
+              />
+            </div>
+          </div>
+        </section>
+
+
+        {/* CARD 2: HOW IT WORKS */}
+        <section className="bg-white max-w-6xl w-full rounded-[2rem] shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-[#f0e8e0] p-10 md:p-16 text-center">
+          
+          <h2 className="text-3xl font-bold text-[#8c3329] mb-4">How it works</h2>
+          {/* Centered Decorative Line */}
+          <div className="w-6 h-0.5 bg-[#8c3329] mx-auto mb-16"></div>
+
+          {/* Steps Container */}
+          <div className="relative">
+            
+            {/* Dashed Connecting Line (Visible on Desktop) */}
+            <div className="hidden md:block absolute top-[4.5rem] left-[12.5%] right-[12.5%] h-[2px] border-t-[2px] border-dashed border-[#e6dcd0] z-0"></div>
+
+            {/* Grid for Steps */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-4 relative z-10">
+              
+              {/* Step 1 */}
+              <div className="flex flex-col items-center bg-white px-2">
+                <span className="text-[#8c3329] font-bold text-sm mb-3">1</span>
+                <div className="w-[72px] h-[72px] bg-[#fbf5f0] rounded-full flex items-center justify-center mb-5 text-[#8c3329] shadow-sm">
+                  <span className="material-symbols-outlined text-[32px]">mic</span>
+                </div>
+                <h3 className="font-semibold text-[#3d3330] text-[15px] mb-1">Tap and speak</h3>
+                <p className="text-[#7a6a65] text-[13px]">I'll listen to your details.</p>
+              </div>
+
+              {/* Step 2 */}
+              <div className="flex flex-col items-center bg-white px-2">
+                <span className="text-[#8c3329] font-bold text-sm mb-3">2</span>
+                <div className="w-[72px] h-[72px] bg-[#fbf5f0] rounded-full flex items-center justify-center mb-5 text-[#8c3329] shadow-sm">
+                  <span className="material-symbols-outlined text-[32px]">badge</span>
+                </div>
+                <h3 className="font-semibold text-[#3d3330] text-[15px] mb-1">Verify your identity</h3>
+                <p className="text-[#7a6a65] text-[13px]">Quick and secure.</p>
+              </div>
+
+              {/* Step 3 */}
+              <div className="flex flex-col items-center bg-white px-2">
+                <span className="text-[#8c3329] font-bold text-sm mb-3">3</span>
+                <div className="w-[72px] h-[72px] bg-[#fbf5f0] rounded-full flex items-center justify-center mb-5 text-[#8c3329] shadow-sm">
+                  <span className="material-symbols-outlined text-[32px]">storefront</span>
+                </div>
+                <h3 className="font-semibold text-[#3d3330] text-[15px] mb-1">Set up your shop</h3>
+                <p className="text-[#7a6a65] text-[13px]">Tell me about your shop.</p>
+              </div>
+
+              {/* Step 4 */}
+              <div className="flex flex-col items-center bg-white px-2">
+                <span className="text-[#8c3329] font-bold text-sm mb-3">4</span>
+                <div className="w-[72px] h-[72px] bg-[#fbf5f0] rounded-full flex items-center justify-center mb-5 text-[#8c3329] shadow-sm">
+                  <span className="material-symbols-outlined text-[32px]">check_circle</span>
+                </div>
+                <h3 className="font-semibold text-[#3d3330] text-[15px] mb-1">You're all set!</h3>
+                <p className="text-[#7a6a65] text-[13px]">Start your journey.</p>
+              </div>
+
+            </div>
+          </div>
+        </section>
       </main>
 
-      {/* Footer: Progress Track */}
-      {/* Fixed bottom padding to ensure it sits perfectly above the screen edge */}
-      <footer className="w-full px-6 pb-8 md:pb-12 flex-shrink-0 z-10 relative">
-        <div className="max-w-md mx-auto relative pt-4">
-          
-          {/* Background Gray Line */}
-          <div className="absolute top-1/2 left-6 right-6 h-[2px] bg-[#dec0bc] -translate-y-1/2 z-0 mt-2"></div>
-          
-          {/* Active Red Line */}
-          <div className="absolute top-1/2 left-6 w-[45%] h-[2px] bg-[#9b3a32] -translate-y-1/2 z-0 mt-2"></div>
-
-          {/* Nodes Container */}
-          <div className="flex items-center justify-between relative z-10 px-0">
-            
-            {/* Step 1: Active (House) */}
-            <div className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-full bg-[#9b3a32] flex items-center justify-center text-white ring-8 ring-[#fcf1e3] shadow-md transition-transform hover:scale-110 cursor-pointer">
-                <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>
-                  home
-                </span>
-              </div>
-              <span className="text-sm font-bold text-[#9b3a32] mt-1">House</span>
-            </div>
-            
-            {/* Step 2: Pending (ID Card) */}
-            <div className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-full bg-[#f3eade] flex items-center justify-center text-[#8c7471] ring-8 ring-[#fcf1e3] transition-colors hover:bg-[#e8dfd3] cursor-pointer">
-                <span className="material-symbols-outlined text-xl">badge</span>
-              </div>
-              <span className="text-sm font-semibold text-[#8c7471] mt-1">ID Card</span>
-            </div>
-            
-            {/* Step 3: Pending (Shop) */}
-            <div className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-full bg-[#f3eade] flex items-center justify-center text-[#8c7471] ring-8 ring-[#fcf1e3] transition-colors hover:bg-[#e8dfd3] cursor-pointer">
-                <span className="material-symbols-outlined text-xl">storefront</span>
-              </div>
-              <span className="text-sm font-semibold text-[#8c7471] mt-1">Shop</span>
-            </div>
-
+      {/* -------------------- FOOTER -------------------- */}
+      <footer className="w-full py-8 px-6 lg:px-12 border-t border-[#e8dcd0] bg-[#fcf9f5] mt-auto">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-[13px] text-[#7a6a65]">
+          <p>© 2026 Saheli Crafts. Empowering Women Artisans.</p>
+          <div className="flex gap-6 font-medium">
+            <Link href="/privacy" className="hover:text-[#8c3329] transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-[#8c3329] transition-colors">Terms of Service</Link>
+            <Link href="/support" className="hover:text-[#8c3329] transition-colors">Support</Link>
           </div>
         </div>
       </footer>
+
     </div>
   );
 }
